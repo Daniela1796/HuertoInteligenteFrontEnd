@@ -219,21 +219,21 @@ export default function ListaPlantas() {
 
       // 4. Mostrar mensaje de éxito SIN recargar toda la lista
       alert(
-        `✅ ${plantaNombre} regada exitosamente\n\n` +
-          `💧 Humedad actualizada a: ${sensorData.humedad}%\n` +
-          `🌿 Nutrientes actualizados a: ${sensorData.nutrientes}%\n` +
-          `📅 Riego registrado: ${new Date().toLocaleDateString("es-ES")}`
+        ` ${plantaNombre} regada exitosamente\n\n` +
+          ` Humedad actualizada a: ${sensorData.humedad}%\n` +
+          ` Nutrientes actualizados a: ${sensorData.nutrientes}%\n` +
+          ` Riego registrado: ${new Date().toLocaleDateString("es-ES")}`
       );
 
       // ❌ ELIMINAR esta línea que recarga todo:
       // await cargarPlantas();
     } catch (error) {
-      console.error("❌ Error completo:", error);
-      console.error("❌ Response:", error.response);
-      console.error("❌ Data:", error.response?.data);
+      console.error(" Error completo:", error);
+      console.error(" Response:", error.response);
+      console.error(" Data:", error.response?.data);
 
       alert(
-        `❌ Error al regar:\n${
+        ` Error al regar:\n${
           error.response?.data?.error ||
           error.response?.data?.message ||
           error.message ||
@@ -248,7 +248,7 @@ export default function ListaPlantas() {
 
     try {
       await eliminarPlanta(plantaId);
-      alert(`🗑️ ${plantaNombre} eliminada`);
+      alert(` ${plantaNombre} eliminada`);
       await cargarPlantas(); // Recargar lista
     } catch (error) {
       console.error("Error eliminando:", error);
@@ -257,7 +257,6 @@ export default function ListaPlantas() {
   };
 
   const getDatosSensor = (plantaId) => {
-    // ✅ Ahora devuelve datos reales del estado
     return (
       datosSensores[plantaId] || {
         humedad: 0,
@@ -271,7 +270,7 @@ export default function ListaPlantas() {
   if (loading) {
     return (
       <div style={{ textAlign: "center", padding: "40px" }}>
-        <div style={{ fontSize: "24px" }}>⏳ Cargando plantas...</div>
+        <div style={{ fontSize: "24px" }}> Cargando plantas...</div>
       </div>
     );
   }
@@ -286,7 +285,7 @@ export default function ListaPlantas() {
           marginBottom: "20px",
         }}
       >
-        <h2 style={{ margin: "0" }}>🌿 Mis Plantas</h2>
+        <h2 style={{ margin: "0" }}> Mis Plantas</h2>
         <div>
           <button
             onClick={cargarPlantas}
@@ -302,7 +301,7 @@ export default function ListaPlantas() {
               opacity: loading ? 0.6 : 1,
             }}
           >
-            🔄 {loading ? "Actualizando..." : "Actualizar Lista"}
+            {loading ? "Actualizando..." : "Actualizar Lista"}
           </button>
           <small style={{ color: "#666" }}>
             {plantas.length} plantas • Actualizado:{" "}
@@ -361,14 +360,14 @@ export default function ListaPlantas() {
                 >
                   <div>
                     <h3 style={{ margin: "0 0 5px 0", color: "#2c3e50" }}>
-                      🌱 {planta.nombre}
+                      {planta.nombre}
                     </h3>
                     <div style={{ color: "#7f8c8d", fontSize: "14px" }}>
                       <span style={{ marginRight: "15px" }}>
-                        📌 Tipo: {planta.tipo || "N/A"}
+                        Tipo: {planta.tipo || "N/A"}
                       </span>
                       <span>
-                        📅 Plantada:{" "}
+                        Plantada:{" "}
                         {planta.fecha_plantacion
                           ? new Date(
                               planta.fecha_plantacion
@@ -391,7 +390,7 @@ export default function ListaPlantas() {
                         fontSize: "14px",
                       }}
                     >
-                      {mostrarRiego ? "▲ OCULTAR RIEGO" : "💧 VER RIEGO"}
+                      {mostrarRiego ? " OCULTAR RIEGO" : " VER RIEGO"}
                     </button>
 
                     <button
@@ -406,7 +405,7 @@ export default function ListaPlantas() {
                         fontSize: "14px",
                       }}
                     >
-                      {mostrarSensor ? "▲ OCULTAR SENSOR" : "📡 VER SENSOR"}
+                      {mostrarSensor ? "OCULTAR SENSOR" : " VER SENSOR"}
                     </button>
 
                     <button
@@ -421,7 +420,7 @@ export default function ListaPlantas() {
                         fontSize: "14px",
                       }}
                     >
-                      🗑️ ELIMINAR
+                      ELIMINAR
                     </button>
                   </div>
                 </div>
@@ -445,7 +444,7 @@ export default function ListaPlantas() {
                         paddingBottom: "10px",
                       }}
                     >
-                      💧 Programa de Riego
+                      Programa de Riego
                     </h4>
 
                     <div
@@ -584,7 +583,7 @@ export default function ListaPlantas() {
                         paddingBottom: "10px",
                       }}
                     >
-                      📡 Estado del Sensor
+                      Estado del Sensor
                     </h4>
 
                     <div
@@ -596,9 +595,9 @@ export default function ListaPlantas() {
                       }}
                     >
                       <div style={{ textAlign: "center" }}>
-                        <div style={{ fontSize: "32px", marginBottom: "10px" }}>
-                          💧
-                        </div>
+                        <div
+                          style={{ fontSize: "32px", marginBottom: "10px" }}
+                        ></div>
                         <div
                           style={{
                             fontSize: "12px",
@@ -625,15 +624,15 @@ export default function ListaPlantas() {
                           }}
                         >
                           {datosSensor.humedad < 40
-                            ? "⚠️ Necesita riego"
-                            : "✅ Óptima"}
+                            ? " Necesita riego"
+                            : " Óptima"}
                         </div>
                       </div>
 
                       <div style={{ textAlign: "center" }}>
-                        <div style={{ fontSize: "32px", marginBottom: "10px" }}>
-                          ☀️
-                        </div>
+                        <div
+                          style={{ fontSize: "32px", marginBottom: "10px" }}
+                        ></div>
                         <div
                           style={{
                             fontSize: "12px",
@@ -658,9 +657,9 @@ export default function ListaPlantas() {
                       </div>
 
                       <div style={{ textAlign: "center" }}>
-                        <div style={{ fontSize: "32px", marginBottom: "10px" }}>
-                          🌿
-                        </div>
+                        <div
+                          style={{ fontSize: "32px", marginBottom: "10px" }}
+                        ></div>
                         <div
                           style={{
                             fontSize: "12px",
@@ -702,8 +701,8 @@ export default function ListaPlantas() {
                         color: "#7b1fa2",
                       }}
                     >
-                      📅 Actualizado: {datosSensor.actualizado} • 🔄 Los datos
-                      se actualizan automáticamente al regar
+                      Actualizado: {datosSensor.actualizado} • Los datos se
+                      actualizan automáticamente al regar
                     </div>
                   </div>
                 )}
@@ -726,8 +725,8 @@ export default function ListaPlantas() {
       >
         <div>🌱 Sistema de Gestión de Huertos Inteligentes</div>
         <div style={{ fontSize: "12px", marginTop: "5px" }}>
-          💧 Riego automático • 📡 Monitoreo en tiempo real • 🗃️{" "}
-          {plantas.length} plantas activas
+          Riego automático • Monitoreo en tiempo real • {plantas.length} plantas
+          activas
         </div>
       </div>
     </div>
