@@ -40,6 +40,36 @@ export default function FormularioPlanta({ onCreated }) {
       return;
     }
 
+    if (!form.fecha_plantacion) {
+      setAlert({
+        mensaje: "Por favor, selecciona la fecha de plantación",
+        tipo: "warning",
+      });
+      document.getElementsByName("fecha_plantacion")[0]?.focus();
+      return;
+    }
+
+    // Validar que la fecha no sea futura
+    const fechaSeleccionada = new Date(form.fecha_plantacion);
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0); // Quitar hora para comparar solo fecha
+
+    if (fechaSeleccionada < hoy) {
+      // Formatear fecha para mostrarla bien
+      const hoyFormateado = hoy.toLocaleDateString("es-ES", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+
+      setAlert({
+        mensaje: `La fecha de plantación es errónea. Por favor introduce una fecha mayor a hoy (${hoyFormateado})`, // ← Usa backticks ``
+        tipo: "warning",
+      });
+      document.getElementsByName("fecha_plantacion")[0]?.focus();
+      return;
+    }
+
     try {
       setLoading(true);
 
@@ -63,7 +93,7 @@ export default function FormularioPlanta({ onCreated }) {
         tipo: "",
         descripcion: "",
         fecha_plantacion: "",
-        estado_general: "creciendo",
+        estado_general: "",
       });
 
       // Notificar al componente padre
