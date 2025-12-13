@@ -15,9 +15,12 @@ export function crearPlanta(data) {
   return axios.post(`${BASE_URL}/plantas`, data);
 }
 
-export function actualizarPlanta(id, data) {
-  return axios.put(`${BASE_URL}/plantas/${id}`, data);
-}
+// Añade esta función junto a las demás
+export const actualizarPlanta = async (id, datos) => {
+  const response = await axios.put(`${API_URL}/plantas/${id}`, datos);
+  return response.data;
+};
+
 
 export function eliminarPlanta(id) {
   return axios.delete(`${BASE_URL}/plantas/${id}`);
