@@ -44,7 +44,7 @@ export default function InformacionDeRiegoSimple({ plantaId, plantaNombre }) {
           cursor: "pointer",
         }}
       >
-        {mostrarInfo ? "▲ OCULTAR" : "💧 VER RIEGO"}
+        {mostrarInfo ? " OCULTAR" : " VER RIEGO"}
       </button>
 
       {mostrarInfo && (
@@ -57,7 +57,7 @@ export default function InformacionDeRiegoSimple({ plantaId, plantaNombre }) {
             borderRadius: "6px",
           }}
         >
-          <h5 style={{ marginTop: "0" }}>💧 Información de {plantaNombre}</h5>
+          <h5 style={{ marginTop: "0" }}> Información de {plantaNombre}</h5>
 
           <div
             style={{

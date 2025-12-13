@@ -48,7 +48,12 @@ export default function ListaPlantas() {
   };
 
   const cerrarModal = () => {
-    setModal({ mostrar: false, plantaId: null, plantaInfo: null, tipo: "eliminar" });
+    setModal({
+      mostrar: false,
+      plantaId: null,
+      plantaInfo: null,
+      tipo: "eliminar",
+    });
   };
 
   useEffect(() => {
@@ -75,7 +80,11 @@ export default function ListaPlantas() {
 
   const cargarDatosSensores = async (listaPlantas) => {
     try {
-      console.log("📡 Cargando datos de sensores para", listaPlantas.length, "plantas");
+      console.log(
+        "📡 Cargando datos de sensores para",
+        listaPlantas.length,
+        "plantas"
+      );
       const nuevosDatos = {};
 
       for (const planta of listaPlantas) {
@@ -113,7 +122,10 @@ export default function ListaPlantas() {
             };
           }
         } catch (error) {
-          console.error(`❌ Error obteniendo sensor de planta ${planta.id}:`, error.message);
+          console.error(
+            `❌ Error obteniendo sensor de planta ${planta.id}:`,
+            error.message
+          );
 
           try {
             const datosIniciales = {
@@ -162,7 +174,7 @@ export default function ListaPlantas() {
     try {
       const plantaId = modal.plantaId;
       const plantaNombre = modal.plantaInfo.nombre;
-      
+
       console.log(`💧 Iniciando riego de ${plantaNombre}...`);
 
       const cantidadAgua = Math.floor(Math.random() * (650 - 350 + 1)) + 350;
@@ -218,7 +230,10 @@ export default function ListaPlantas() {
 
     try {
       await eliminarPlanta(modal.plantaId);
-      mostrarAlerta(`${modal.plantaInfo.nombre} eliminada correctamente`, "success");
+      mostrarAlerta(
+        `${modal.plantaInfo.nombre} eliminada correctamente`,
+        "success"
+      );
       await cargarPlantas();
       cerrarModal();
     } catch (error) {
@@ -229,12 +244,14 @@ export default function ListaPlantas() {
   };
 
   const getDatosSensor = (plantaId) => {
-    return datosSensores[plantaId] || {
-      humedad: 0,
-      luz: 0,
-      nutrientes: 0,
-      actualizado: "Sin datos",
-    };
+    return (
+      datosSensores[plantaId] || {
+        humedad: 0,
+        luz: 0,
+        nutrientes: 0,
+        actualizado: "Sin datos",
+      }
+    );
   };
 
   if (loading) {
@@ -337,12 +354,14 @@ export default function ListaPlantas() {
                     </h3>
                     <div style={{ color: "#7f8c8d", fontSize: "14px" }}>
                       <span style={{ marginRight: "15px" }}>
-                        📌 Tipo: {planta.tipo || "N/A"}
+                        Tipo: {planta.tipo || "N/A"}
                       </span>
                       <span>
-                        📅 Plantada:{" "}
+                        Plantada:{""}
                         {planta.fecha_plantacion
-                          ? new Date(planta.fecha_plantacion).toLocaleDateString("es-ES")
+                          ? new Date(
+                              planta.fecha_plantacion
+                            ).toLocaleDateString("es-ES")
                           : "N/A"}
                       </span>
                     </div>
@@ -376,7 +395,7 @@ export default function ListaPlantas() {
                         fontSize: "14px",
                       }}
                     >
-                      {mostrarSensor ? "▲ OCULTAR SENSOR" : "📡 VER SENSOR"}
+                      {mostrarSensor ? "▲ OCULTAR SENSOR" : " VER SENSOR"}
                     </button>
 
                     <button
@@ -391,7 +410,7 @@ export default function ListaPlantas() {
                         fontSize: "14px",
                       }}
                     >
-                       ELIMINAR
+                      ELIMINAR
                     </button>
                   </div>
                 </div>
@@ -426,38 +445,81 @@ export default function ListaPlantas() {
                       }}
                     >
                       <div>
-                        <div style={{ fontSize: "12px", color: "#546e7a", marginBottom: "5px" }}>
+                        <div
+                          style={{
+                            fontSize: "12px",
+                            color: "#546e7a",
+                            marginBottom: "5px",
+                          }}
+                        >
                           ÚLTIMO RIEGO
                         </div>
-                        <div style={{ fontSize: "18px", fontWeight: "bold", color: "#1976d2" }}>
+                        <div
+                          style={{
+                            fontSize: "18px",
+                            fontWeight: "bold",
+                            color: "#1976d2",
+                          }}
+                        >
                           Hoy, 14:30
                         </div>
                       </div>
 
                       <div>
-                        <div style={{ fontSize: "12px", color: "#546e7a", marginBottom: "5px" }}>
+                        <div
+                          style={{
+                            fontSize: "12px",
+                            color: "#546e7a",
+                            marginBottom: "5px",
+                          }}
+                        >
                           PRÓXIMO RIEGO
                         </div>
-                        <div style={{ fontSize: "18px", fontWeight: "bold", color: "#388e3c" }}>
-                          {new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toLocaleDateString(
-                            "es-ES",
-                            { weekday: "long", day: "numeric", month: "short" }
-                          )}
+                        <div
+                          style={{
+                            fontSize: "18px",
+                            fontWeight: "bold",
+                            color: "#388e3c",
+                          }}
+                        >
+                          {new Date(
+                            Date.now() + 3 * 24 * 60 * 60 * 1000
+                          ).toLocaleDateString("es-ES", {
+                            weekday: "long",
+                            day: "numeric",
+                            month: "short",
+                          })}
                         </div>
                       </div>
 
                       <div>
-                        <div style={{ fontSize: "12px", color: "#546e7a", marginBottom: "5px" }}>
+                        <div
+                          style={{
+                            fontSize: "12px",
+                            color: "#546e7a",
+                            marginBottom: "5px",
+                          }}
+                        >
                           CANTIDAD AGUA
                         </div>
-                        <div style={{ fontSize: "16px", color: "#1976d2" }}>500 ml</div>
+                        <div style={{ fontSize: "16px", color: "#1976d2" }}>
+                          500 ml
+                        </div>
                       </div>
 
                       <div>
-                        <div style={{ fontSize: "12px", color: "#546e7a", marginBottom: "5px" }}>
+                        <div
+                          style={{
+                            fontSize: "12px",
+                            color: "#546e7a",
+                            marginBottom: "5px",
+                          }}
+                        >
                           CANTIDAD ABONO
                         </div>
-                        <div style={{ fontSize: "16px", color: "#388e3c" }}>50 ml</div>
+                        <div style={{ fontSize: "16px", color: "#388e3c" }}>
+                          50 ml
+                        </div>
                       </div>
                     </div>
 
@@ -521,56 +583,114 @@ export default function ListaPlantas() {
                       }}
                     >
                       <div style={{ textAlign: "center" }}>
-                        <div style={{ fontSize: "32px", marginBottom: "10px" }}>💧</div>
-                        <div style={{ fontSize: "12px", color: "#546e7a", marginBottom: "5px" }}>
+                        <div style={{ fontSize: "32px", marginBottom: "10px" }}>
+                          💧
+                        </div>
+                        <div
+                          style={{
+                            fontSize: "12px",
+                            color: "#546e7a",
+                            marginBottom: "5px",
+                          }}
+                        >
                           HUMEDAD
                         </div>
-                        <div style={{ fontSize: "24px", fontWeight: "bold", color: "#1976d2" }}>
+                        <div
+                          style={{
+                            fontSize: "24px",
+                            fontWeight: "bold",
+                            color: "#1976d2",
+                          }}
+                        >
                           {datosSensor.humedad}%
                         </div>
                         <div
                           style={{
                             fontSize: "12px",
-                            color: datosSensor.humedad < 40 ? "#f44336" : "#4caf50",
+                            color:
+                              datosSensor.humedad < 40 ? "#f44336" : "#4caf50",
                           }}
                         >
-                          {datosSensor.humedad < 40 ? "⚠️ Necesita riego" : "✅ Óptima"}
+                          {datosSensor.humedad < 40
+                            ? "⚠️ Necesita riego"
+                            : "✅ Óptima"}
                         </div>
                       </div>
 
                       <div style={{ textAlign: "center" }}>
-                        <div style={{ fontSize: "32px", marginBottom: "10px" }}>☀️</div>
-                        <div style={{ fontSize: "12px", color: "#546e7a", marginBottom: "5px" }}>
+                        <div style={{ fontSize: "32px", marginBottom: "10px" }}>
+                          ☀️
+                        </div>
+                        <div
+                          style={{
+                            fontSize: "12px",
+                            color: "#546e7a",
+                            marginBottom: "5px",
+                          }}
+                        >
                           LUZ
                         </div>
-                        <div style={{ fontSize: "24px", fontWeight: "bold", color: "#ff9800" }}>
+                        <div
+                          style={{
+                            fontSize: "24px",
+                            fontWeight: "bold",
+                            color: "#ff9800",
+                          }}
+                        >
                           {datosSensor.luz} lux
                         </div>
-                        <div style={{ fontSize: "12px", color: "#4caf50" }}>✅ Adecuada</div>
+                        <div style={{ fontSize: "12px", color: "#4caf50" }}>
+                          ✅ Adecuada
+                        </div>
                       </div>
 
                       <div style={{ textAlign: "center" }}>
-                        <div style={{ fontSize: "32px", marginBottom: "10px" }}>🌿</div>
-                        <div style={{ fontSize: "12px", color: "#546e7a", marginBottom: "5px" }}>
+                        <div style={{ fontSize: "32px", marginBottom: "10px" }}>
+                          🌿
+                        </div>
+                        <div
+                          style={{
+                            fontSize: "12px",
+                            color: "#546e7a",
+                            marginBottom: "5px",
+                          }}
+                        >
                           NUTRIENTES
                         </div>
-                        <div style={{ fontSize: "24px", fontWeight: "bold", color: "#388e3c" }}>
+                        <div
+                          style={{
+                            fontSize: "24px",
+                            fontWeight: "bold",
+                            color: "#388e3c",
+                          }}
+                        >
                           {datosSensor.nutrientes}%
                         </div>
                         <div
                           style={{
                             fontSize: "12px",
-                            color: datosSensor.nutrientes < 30 ? "#ff9800" : "#4caf50",
+                            color:
+                              datosSensor.nutrientes < 30
+                                ? "#ff9800"
+                                : "#4caf50",
                           }}
                         >
-                          {datosSensor.nutrientes < 30 ? "⚠️ Bajo nivel" : "✅ Normal"}
+                          {datosSensor.nutrientes < 30
+                            ? "⚠️ Bajo nivel"
+                            : "✅ Normal"}
                         </div>
                       </div>
                     </div>
 
-                    <div style={{ textAlign: "center", fontSize: "12px", color: "#7b1fa2" }}>
-                       Actualizado: {datosSensor.actualizado} • 🔄 Los datos se actualizan
-                      automáticamente al regar
+                    <div
+                      style={{
+                        textAlign: "center",
+                        fontSize: "12px",
+                        color: "#7b1fa2",
+                      }}
+                    >
+                      Actualizado: {datosSensor.actualizado} • 🔄 Los datos se
+                      actualizan automáticamente al regar
                     </div>
                   </div>
                 )}
@@ -592,8 +712,8 @@ export default function ListaPlantas() {
       >
         <div>🌱 Sistema de Gestión de Huertos Inteligentes</div>
         <div style={{ fontSize: "12px", marginTop: "5px" }}>
-          💧 Riego automático • 📡 Monitoreo en tiempo real • 🗃️ {plantas.length} plantas
-          activas
+          💧 Riego automático • 📡 Monitoreo en tiempo real • 🗃️{" "}
+          {plantas.length} plantas activas
         </div>
       </div>
 
@@ -601,8 +721,14 @@ export default function ListaPlantas() {
       <ModalConfirmacion
         mostrar={modal.mostrar}
         onCerrar={cerrarModal}
-        onConfirmar={modal.tipo === "eliminar" ? confirmarEliminar : handleRegar}
-        titulo={modal.tipo === "eliminar" ? "Confirmar Eliminación" : "Confirmar Riego"}
+        onConfirmar={
+          modal.tipo === "eliminar" ? confirmarEliminar : handleRegar
+        }
+        titulo={
+          modal.tipo === "eliminar"
+            ? "Confirmar Eliminación"
+            : "Confirmar Riego"
+        }
         mensaje={
           modal.plantaInfo
             ? modal.tipo === "eliminar"

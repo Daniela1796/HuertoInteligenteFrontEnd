@@ -17,7 +17,7 @@ export default function Header() {
           <div className="mb-3 mb-md-0">
             <img
               src={logo}
-              width="200"
+              width="300"
               alt="Huerto Tecnológico"
               style={{
                 cursor: "pointer",
@@ -31,11 +31,14 @@ export default function Header() {
               }}
             />
           </div>
-          
+
           {/* Título */}
           <div className="text-center text-md-end">
-            <h1 className="mb-1" style={{ fontSize: "1.8rem", color: "#2c3e50" }}>
-              <span className="text-success me-2">🌱</span>
+            <h1
+              className="mb-1"
+              style={{ fontSize: "1.8rem", color: "#2c3e50" }}
+            >
+              <span className="text-success me-2"></span>
               Gestión del Huerto Tecnológico
             </h1>
             <p className="text-muted mb-0" style={{ fontSize: "0.9rem" }}>
