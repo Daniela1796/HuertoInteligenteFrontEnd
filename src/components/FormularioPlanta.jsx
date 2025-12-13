@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { crearPlanta } from "../services/api";
+import Alerta from "./Alerta";
+import Loading from "./Loading";
 
 export default function FormularioPlanta({ onCreated }) {
   const [form, setForm] = useState({
@@ -7,8 +9,11 @@ export default function FormularioPlanta({ onCreated }) {
     tipo: "",
     descripcion: "",
     fecha_plantacion: "",
-    estado_general: "creciendo", // Valor por defecto, no vacío
+    estado_general: "",
   });
+
+  const [alert, setAlert] = useState({ mensaje: "", tipo: "" });
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({
@@ -20,86 +25,175 @@ export default function FormularioPlanta({ onCreated }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Limpiar alerta anterior
+    setAlert({ mensaje: "", tipo: "" });
+
+    // Validación personalizada (reemplaza el required de HTML)
+    if (!form.nombre || form.nombre.trim() === "") {
+      setAlert({
+        mensaje: "Por favor, ingresa el nombre de la planta",
+        tipo: "warning",
+      });
+
+      // Hacer focus en el campo
+      document.getElementsByName("nombre")[0]?.focus();
+      return;
+    }
+
     try {
+      setLoading(true);
+
+      // Mostrar alerta de carga
+      setAlert({
+        mensaje: "Registrando planta en el sistema...",
+        tipo: "info",
+      });
+
       await crearPlanta(form);
 
-      alert("Planta registrada correctamente");
+      // Mostrar alerta de éxito
+      setAlert({
+        mensaje: `¡${form.nombre} ha sido registrada exitosamente!`,
+        tipo: "success",
+      });
 
+      // Resetear formulario
       setForm({
         nombre: "",
         tipo: "",
         descripcion: "",
         fecha_plantacion: "",
-        estado_general: "creciendo", // Resetear con valor por defecto
+        estado_general: "creciendo",
       });
 
-      onCreated(); // refrescar lista en el componente padre
+      // Notificar al componente padre
+      onCreated();
     } catch (error) {
-      alert("Error registrando la planta");
-      console.error(error);
+      console.error("Error al registrar planta:", error);
+
+      let errorMessage = "No se pudo registrar la planta. Intenta nuevamente.";
+
+      if (error.response?.data?.error) {
+        errorMessage = error.response.data.error;
+      } else if (error.response?.data?.message) {
+        errorMessage = error.response.data.message;
+      } else if (error.message.includes("Network")) {
+        errorMessage = "Error de conexión. Verifica tu internet.";
+      }
+
+      setAlert({
+        mensaje: errorMessage,
+        tipo: "danger",
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
+  const cerrarAlerta = () => {
+    setAlert({ mensaje: "", tipo: "" });
+  };
+
   return (
-    <form onSubmit={handleSubmit} style={{ marginBottom: "30px" }}>
-      <h2>Registrar nueva planta</h2>
+    <div className="form-card position-relative">
+      {/* Loading overlay */}
+      {loading && (
+        <Loading
+          texto="Procesando registro..."
+          overlay={true}
+          color="primary"
+          visible={loading}
+          className="rounded"
+        />
+      )}
 
-      <input
-        type="text"
-        name="nombre"
-        placeholder="Nombre de la planta"
-        value={form.nombre}
-        onChange={handleChange}
-        required
-      />
-      <br />
-      <br />
+      {/* Alerta de Bootstrap */}
+      {alert.mensaje && (
+        <div className="mb-3">
+          <Alerta
+            mensaje={alert.mensaje}
+            tipo={alert.tipo}
+            onCerrar={cerrarAlerta}
+          />
+        </div>
+      )}
 
-      <input
-        type="text"
-        name="tipo"
-        placeholder="Hortaliza, fruta, tubérculo, ..."
-        value={form.tipo}
-        onChange={handleChange}
-        required
-      />
-      <br />
-      <br />
+      <form
+        onSubmit={handleSubmit}
+        style={{ marginBottom: "30px" }}
+        className="form-grid"
+        noValidate // ✅ IMPORTANTE: Deshabilita validaciones nativas
+      >
+        <h2>Registrar nueva planta</h2>
 
-      <input
-        type="text"
-        name="descripcion"
-        placeholder="características de la planta"
-        value={form.descripcion}
-        onChange={handleChange}
-        required
-      />
-      <br />
-      <br />
+        <div className="mb-3">
+          <input
+            type="text"
+            name="nombre"
+            placeholder="Nombre de la planta *"
+            value={form.nombre}
+            onChange={handleChange}
+            className="input-field form-control" // Añadí form-control
+            disabled={loading}
+          />
+          <small className="form-text text-muted">Campo obligatorio</small>
+        </div>
 
-      {/* ERROR CORREGIDO: form.fecha_plantacion en lugar de form.edad */}
-      <input
-        type="date"
-        name="fecha_plantacion"
-        value={form.fecha_plantacion} // ← CORREGIDO
-        onChange={handleChange}
-        required
-      />
-      <br />
-      <br />
+        <div className="mb-3">
+          <input
+            type="text"
+            name="tipo"
+            placeholder="Ejemplo: Hortaliza, fruta, tubérculo..."
+            value={form.tipo}
+            onChange={handleChange}
+            className="input-field form-control"
+            disabled={loading}
+          />
+        </div>
 
-      <input
-        type="text"
-        name="estado_general"
-        placeholder="saludable, marchita, en recuperación"
-        value={form.estado_general}
-        onChange={handleChange}
-        required
-      />
-      <br />
-      <br />
+        <div className="mb-3">
+          <input
+            type="text"
+            name="descripcion"
+            placeholder="Describe las características de la planta"
+            value={form.descripcion}
+            onChange={handleChange}
+            className="input-field form-control"
+            disabled={loading}
+          />
+        </div>
 
-      <button type="submit">Guardar planta</button>
-    </form>
+        <div className="mb-3">
+          <input
+            type="date"
+            name="fecha_plantacion"
+            value={form.fecha_plantacion}
+            onChange={handleChange}
+            className="input-field form-control"
+            disabled={loading}
+          />
+        </div>
+
+        <div className="mb-3">
+          <input
+            type="text"
+            name="estado_general"
+            placeholder="Ejemplo: Saludable, marchita, en recuperación"
+            value={form.estado_general}
+            onChange={handleChange}
+            className="input-field form-control"
+            disabled={loading}
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="btn btn-primary w-100"
+          disabled={loading}
+        >
+          {loading ? "Registrando..." : "Guardar planta"}
+        </button>
+      </form>
+    </div>
   );
 }

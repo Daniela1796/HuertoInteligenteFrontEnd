@@ -36,7 +36,17 @@ export function crearRiego(data) {
   return axios.post(`${BASE_URL}/riego`, data);
 }
 
+export function crearAbono(data) {
+  console.log('📤 Enviando Abono a:', `${BASE_URL}/riego`);
+  console.log('📤 Datos:', data);
+  return axios.post(`${BASE_URL}/riego`, data);
+}
+
 export function actualizarRiego(id, data) {
+  return axios.put(`${BASE_URL}/riego/${id}`, data);
+}
+
+export function actualizarAbono(id, data) {
   return axios.put(`${BASE_URL}/riego/${id}`, data);
 }
 

@@ -1,42 +1,78 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+.form-card {
+  background: #ffffff;
+
+  padding: 35px;
+
+  border-radius: 18px;
+
+  max-width: 450px;
+
+  margin: 0 auto 40px auto;
+
+  box-shadow: 0 10px 20px rgba(226, 228, 228, 0.15);
+
+  border: 3px groove #b4b4b4;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* Inputs pastel */
+
+.input-field {
+
+padding: 14px;
+
+border: 2px solid #d3ffee;
+
+border-radius: 12px;
+
+font-size: 16px;
+
+background: #d6ffe8;
+
+transition: 0.25s;
+
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+
+.input-field:focus {
+
+border-color: #b6fcdb86;
+
+background: #ecfffc;
+
+box-shadow: 0 0 8px rgba(193, 255, 252, 0.39);
+
+outline: none;
+
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+
+/* Botón pastel */
+
+.btn-primary {
+
+padding: 14px;
+
+background: #b2fcdf;
+
+border: none;
+
+color: rgb(0, 0, 0);
+
+font-size: 17px;
+
+border-radius: 12px;
+
+cursor: pointer;
+
+font-weight: 600;
+
+transition: 0.25s;
+
 }
 
-.card {
-  padding: 2em;
-}
 
-.read-the-docs {
-  color: #888;
+.btn-primary:hover {
+
+background: #3cd369;
+
 }
